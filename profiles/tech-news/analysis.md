@@ -14,4 +14,8 @@ Evaluate the importance of timely technology news for readers interested in soft
 
 Consider technical depth, novelty, likely impact, source quality, relevance to software engineering and AI systems, and concrete supporting details. Treat substantive community debate as additional evidence of value, but do not equate popularity with technical importance. Do not reward exaggerated headlines.
 
+# Strict anti-marketing & PR filter
+
+Aggressively filter out (score 0-3) pure PR press releases, vendor self-promotion, sponsored advertorials, vague product teasers without shipped details, empty funding/valuation hype without technical breakthroughs, executive soundbites, and clickbait rumor pieces. Prioritize hard technical substance: shipped releases, measurable benchmarks, architecture details, verified security incidents, and concrete engineering impact.
+
 Use three to five specific topic tags.

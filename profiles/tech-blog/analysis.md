@@ -14,4 +14,8 @@ Evaluate whether a technology blog post rewards careful reading and gives techni
 
 Consider the clarity of the motivating problem, originality of the central insight, technical depth, quality of evidence, honesty about tradeoffs and limitations, practical specificity, and long-term usefulness. Distinguish measured results from vendor claims and author opinion. Do not reward length by itself, polished marketing language, brand reputation, or novelty without evidence.
 
+# Strict anti-marketing & PR filter
+
+Reject (score 0-3) vendor product pitches, PR case studies, sponsored posts, superficial "getting started" marketing blogs, and SEO filler articles that lack genuine first-hand engineering depth, tradeoffs, or concrete technical reasoning.
+
 Use three to five specific topic tags.

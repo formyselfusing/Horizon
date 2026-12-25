@@ -1,0 +1,42 @@
+{
+  "id": "github-projects",
+  "name": "GitHub Featured Projects",
+  "display_names": {
+    "zh": "GitHub 优秀项目推荐"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 8000,
+    "enrichment_max_chars": 12000,
+    "sampling": "prefix"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": ["web_search"],
+        "primary": true
+      },
+      {
+        "id": "highlights",
+        "type": "section",
+        "tools": ["web_search"]
+      },
+      {
+        "id": "use_cases",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      },
+      {
+        "id": "community_discussion",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
+    ]
+  }
+}

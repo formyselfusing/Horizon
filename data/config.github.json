@@ -21,8 +21,7 @@
     "max_tokens": 8192,
     "throttle_sec": 2,
     "languages": [
-      "zh",
-      "en"
+      "zh"
     ],
     "analysis_concurrency": 3,
     "enrichment_concurrency": 3
@@ -31,16 +30,16 @@
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
     "profile_settings": {
+      "github-projects": {
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
       "tech-news": {
         "threshold": 7.0,
         "topic_dedup": true
       },
       "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
-      },
-      "finance-news": {
-        "threshold": 7.0,
+        "threshold": 6.0,
         "topic_dedup": true
       }
     }
@@ -51,49 +50,133 @@
         "type": "user_events",
         "username": "karpathy",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "github-projects",
+        "profile": "github-projects"
       },
       {
         "type": "repo_releases",
         "owner": "vllm-project",
         "repo": "vllm",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "github-projects",
+        "profile": "github-projects"
       },
       {
         "type": "repo_releases",
         "owner": "sgl-project",
         "repo": "sglang",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "github-projects",
+        "profile": "github-projects"
       },
       {
         "type": "repo_releases",
         "owner": "triton-lang",
         "repo": "triton",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "github-projects",
+        "profile": "github-projects"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ollama",
+        "repo": "ollama",
+        "enabled": true,
+        "category": "github-projects",
+        "profile": "github-projects"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "astral-sh",
+        "repo": "uv",
+        "enabled": true,
+        "category": "github-projects",
+        "profile": "github-projects"
       }
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
+      "fetch_top_stories": 35,
+      "min_score": 120,
+      "category": "tech-news",
       "profile": "tech-news"
     },
     "rss": [
       {
+        "name": "GitHub Trending - Daily (All)",
+        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+        "enabled": true,
+        "category": "github-projects",
+        "profile": "github-projects"
+      },
+      {
+        "name": "GitHub Trending - Daily (Python)",
+        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/python.xml",
+        "enabled": true,
+        "category": "github-projects",
+        "profile": "github-projects"
+      },
+      {
+        "name": "GitHub Trending - Daily (TypeScript)",
+        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/typescript.xml",
+        "enabled": true,
+        "category": "github-projects",
+        "profile": "github-projects"
+      },
+      {
+        "name": "Show HN (Open Source & Launches)",
+        "url": "https://hnrss.org/show?points=50",
+        "enabled": true,
+        "category": "github-projects",
+        "profile": "github-projects"
+      },
+      {
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
-        "category": "ai-tools",
+        "category": "tech-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "量子位",
+        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+        "enabled": true,
+        "category": "tech-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "新智元",
+        "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
+        "enabled": true,
+        "category": "tech-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Semianalysis",
+        "url": "https://newsletter.semianalysis.com/feed",
+        "enabled": true,
+        "category": "tech-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "LWN.net",
+        "url": "https://lwn.net/headlines/rss",
+        "enabled": true,
+        "category": "tech-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+        "enabled": true,
+        "category": "tech-news",
         "profile": "tech-news"
       },
       {
         "name": "vLLM Blog",
         "url": "https://vllm.ai/blog/rss.xml",
         "enabled": true,
-        "category": "llm-inference",
+        "category": "tech-blog",
         "profile": "tech-blog",
         "content_extractor": "trafilatura"
       },
@@ -101,62 +184,102 @@
         "name": "Sean Goedecke",
         "url": "https://www.seangoedecke.com/rss.xml",
         "enabled": true,
-        "category": "software-engineering",
+        "category": "tech-blog",
         "profile": "tech-blog",
         "content_extractor": "trafilatura"
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "name": "Cloudflare Blog",
+        "url": "https://blog.cloudflare.com/rss/",
         "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
+        "category": "tech-blog",
+        "profile": "tech-blog",
         "content_extractor": "trafilatura"
       },
       {
-        "name": "GitHub Trending - Daily",
-        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
         "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
       },
       {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
+        "name": "Lilian Weng (Lil'Log)",
+        "url": "https://lilianweng.github.io/index.xml",
         "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
       },
       {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": false,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "name": "Martin Fowler",
+        "url": "https://martinfowler.com/feed.atom",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Julia Evans",
+        "url": "https://jvns.ca/atom.xml",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Brendan Gregg",
+        "url": "https://www.brendangregg.com/blog/rss.xml",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Netflix TechBlog",
+        "url": "https://netflixtechblog.com/feed",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Engineering at Meta",
+        "url": "https://engineering.fb.com/feed/",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Mitchell Hashimoto",
+        "url": "https://mitchellh.com/feed.xml",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "阮一峰的网络日志",
+        "url": "https://www.ruanyifeng.com/blog/atom.xml",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "美团技术团队",
+        "url": "https://tech.meituan.com/feed/",
+        "enabled": true,
+        "category": "tech-blog",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
       }
     ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
+      "enabled": false,
+      "subreddits": [],
       "users": [],
       "fetch_comments": 10
     },
@@ -167,7 +290,8 @@
           "channel": "zaihuapd",
           "enabled": true,
           "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
+          "category": "tech-news",
+          "profile": "tech-news"
         }
       ]
     }
@@ -176,15 +300,38 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 30,
+    "group_by": "profile",
     "profile_order": [
+      "github-projects",
       "tech-news",
-      "tech-blog",
-      "finance-news"
+      "tech-blog"
     ],
-    "category_groups": {},
+    "category_groups": {
+      "github-projects": {
+        "name": "GitHub 优秀项目推荐",
+        "limit": 10,
+        "categories": [
+          "github-projects"
+        ]
+      },
+      "tech-news": {
+        "name": "科技新闻",
+        "limit": 10,
+        "categories": [
+          "tech-news"
+        ]
+      },
+      "tech-blog": {
+        "name": "深入科技博客",
+        "limit": 10,
+        "categories": [
+          "tech-blog"
+        ]
+      }
+    },
     "default_group": "other",
-    "default_group_limit": null
+    "default_group_limit": 5
   },
   "webhook": {
     "enabled": false,
